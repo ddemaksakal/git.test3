@@ -1,0 +1,412 @@
+/* ============================================
+   CSS VARIABLES (ROOT) - RENK ve FONT TANIMLARI
+   ============================================ */
+/* :root seçicisi, sayfada kullanılacak tüm değişkenleri tanımlar */
+/* var(--variable-name) ile her yerde bu değerleri kullanabiliriz */
+:root {
+    /* Renkler */
+    --primary-color: #854632;         /* Kahverengi - başlıklar, vurgu metinleri */
+    --background-color: #f3e5d8;      /* Açık bej/pembe - sayfanın arka planı */
+    --secondary-color: #ffffff;       /* Beyaz - tarif kartının arka planı */
+    --accent-color: #f4a460;          /* Sandy brown - liste maddeleri, vurgular */
+    --text-color: #5a534a;            /* Koyu gri/kahverengi - normal metin */
+    --border-color: #e8dcc9;          /* Açık bej - bölümler arasındaki çizgiler */
+    --preparation-bg: #f3e1f2;        /* Çok açık pembe - hazırlık süresi kutusu */
+    
+    /* Fontlar (Google Fonts'tan yükleniyor) */
+    --font-serif: 'Young Serif', serif;   /* Dekoratif serif font - başlıklar için */
+    --font-sans: 'Outfit', sans-serif;    /* Modern sans-serif - metin için */
+    
+    /* Boyut ve Aralıklar */
+    --font-size-base: 16px;           /* Temel yazı boyutu (1rem = 16px) */
+    --line-height-base: 1.5;          /* Satır yüksekliği (metin okunabilirliği) */
+    --spacing-sm: 8px;                /* Küçük boşluk */
+    --spacing-md: 16px;               /* Orta boşluk */
+    --spacing-lg: 24px;               /* Büyük boşluk */
+    --spacing-xl: 32px;               /* Çok büyük boşluk */
+}
+
+/* ============================================
+   RESET & GLOBAL STYLES - TARAYICI VARSAYILAN STILLERINI SIFIRLAR
+   ============================================ */
+* {
+    /* border-box: Padding ve border, genişliğe dahil edilir (hesaplama kolaylaşır) */
+    box-sizing: border-box;
+    /* Tüm elementlerin dış boşluğunu (margin) sıfırla */
+    margin: 0;
+    /* Tüm elementlerin iç boşluğunu (padding) sıfırla */
+    padding: 0;
+}
+
+html,
+body {
+    /* Sayfanın tam genişliğini ve yüksekliğini kapla */
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    /* Açık bej/pembe arka plan rengi */
+    background-color: var(--background-color);
+    /* Metin rengi (koyu gri) */
+    color: var(--text-color);
+    /* Yazı tipi: sans-serif (Outfit) */
+    font-family: var(--font-sans);
+    /* Yazı boyutu: 16px */
+    font-size: var(--font-size-base);
+    /* Satır yüksekliği: 1.5 (metin rahat okunur) */
+    line-height: var(--line-height-base);
+    /* Sayfanın etrafındaki boşluk: sağ/sol 24px, alt 32px, üst 24px */
+    padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-xl);
+    /* Flex konteyner: içerik yatayda ortalanacak */
+    display: flex;
+    justify-content: center;  /* Yatay olarak ortala */
+    /* Dikeyde üstten hizala ki kartın üst kısmı görünür olsun */
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+main {
+    /* Ana container genişliği */
+    width: 100%;
+    /* Flexbox kullan */
+    display: flex;
+    justify-content: center;  /* İçeriği yatay olarak ortala */
+    align-items: flex-start;  /* İçeriği üstten hizala (kayması olmasın) */
+}
+
+/* ============================================
+   RECIPE CARD LAYOUT - TARIF KARTININ GENEL DÜZENİ
+   ============================================ */
+.recipe-card {
+    /* Beyaz arka plan */
+    background-color: var(--secondary-color);
+    /* Yuvarlak köşeler (20px eğrilik - görsele uyumlu) */
+    border-radius: 20px;
+    /* Hafif gölge (4px aşağı, 24px blur, siyahın %8 saydamlığı) */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    /* Maksimum genişlik: 600px (desktop'te geniş olmaz) */
+    max-width: 600px;
+    /* Responsive: mobilde ekran genişliğini doldur */
+    width: 100%;
+    /* overflow: hidden = görselin köşeleri kartın yuvarlak köşelerine uyumlu olur */
+    overflow: hidden;
+    /* Kartın sayfanın üst kısmına yapışmasını engelleyecek negatif üst margin yok; üstte boşluk bırakmak isterseniz buraya ekleyin */
+    margin-top: 30px;
+}
+
+.recipe-image {
+    /* Görseli blok elementmiş gibi davran (alt boşluk sorunu çözülür) */
+    display: block;
+    /* Görsel kartın tamamının genişliğini doldur */
+    width: 100%;
+    /* Görsel otomatik yükseklik (orjinal oranı koru) */
+    height: auto;
+    /* Görseli kutuya sığdırma (distorsiyon olmaz) */
+    object-fit: cover;
+    /* Görsel köşelerini kartın üst köşelerine uyumlu hale getir */
+    border-radius: 10px;
+    /* Görselin çok büyük olmaması için maksimum yükseklik ver (örnek: 280px) */
+    max-height: 320px;
+    /* Görselin üst kısmı odak noktasında kalsın (üst kısmın görünmesini sağlar) */
+    object-position: center top;
+}
+
+.recipe-content {
+    /* İçeriğin her tarafından 40px boşluk bırak (görsele uyumlu) */
+    padding: 40px;
+}
+
+/* ============================================
+   HEADINGS & TEXT - BAŞLIKLAR VE METINLER
+   ============================================ */
+h1 {
+    /* Young Serif fontunu kullan (dekoratif) */
+    font-family: var(--font-serif);
+    /* Çok büyük font: 2.25rem = 36px */
+    font-size: 2.25rem;
+    /* Kahverengi renk (#854632) */
+    color: var(--primary-color);
+    /* Üstten 20px, altından 16px boşluk */
+    margin: 20px 0 var(--spacing-md) 0;
+    /* Normal yazı kalınlığı (400 = normal, 700 = bold) */
+    font-weight: 400;
+    /* Satır yüksekliği: başlıklar sıkı yazılır */
+    line-height: 1.1;
+}
+
+h2 {
+    /* Young Serif fontunu kullan */
+    font-family: var(--font-serif);
+    /* 1.5rem = 24px */
+    font-size: 1.5rem;
+    /* Kahverengi renk */
+    color: var(--primary-color);
+    /* Üstten 24px, altından 16px boşluk */
+    margin: var(--spacing-lg) 0 var(--spacing-md) 0;
+    /* Normal kalınlık */
+    font-weight: 400;
+}
+
+.recipe-description {
+    /* Normal font: 16px */
+    font-size: 1rem;
+    /* Metin rengi (koyu gri) */
+    color: var(--text-color);
+    /* Altında 24px boşluk */
+    margin-bottom: var(--spacing-lg);
+    /* Satır yüksekliği: 1.6 (okunabilirlik için biraz daha açık) */
+    line-height: 1.6;
+}
+
+/* ============================================
+   PREPARATION TIME BOX - HAZIRLIK SÜRESİ KUTUSU
+   ============================================ */
+.preparation-time-box {
+    /* Açık pembe/bej arka plan (#fef5ed) */
+    background-color: var(--preparation-bg);
+    /* Yuvarlak köşeler: 12px */
+    border-radius: 12px;
+    /* İçerik paddıng: 28px */
+    padding: 28px;
+    /* Üstten 32px, altından 32px boşluk (diğer bölümlere göre ayrıştır) */
+    margin: var(--spacing-xl) 0;
+}
+
+.preparation-time-box h2 {
+    /* Biraz daha küçük başlık: 1.1rem = 17.6px */
+    font-size: 1.1rem;
+    /* Kahverengi */
+    color:  #8b2b86;
+    /* Marjin: sadece altında boşluk (üstte sıkı) */
+    margin: 0 0 var(--spacing-md) 0;
+}
+
+.preparation-time-box ul {
+    /* Liste marker'larını kaldır (custom yapacağız) */
+    list-style: none;
+    /* Varsayılan padding'i kaldır */
+    padding: 0;
+}
+
+.preparation-time-box li {
+    /* Her madde arasında boşluk: 8px */
+    margin: var(--spacing-sm) 0;
+    /* Sol taraftan 16px boşluk (marker'ın yerine) */
+    padding-left: var(--spacing-md);
+    /* Relative pozisyon: pseudo-element'i konumlandır */
+    position: relative;
+    /* Yazı boyutu biraz küçük: 15px */
+    font-size: 0.95rem;
+}
+
+.preparation-time-box li::before {
+    /* Madde işareti: nokta (•) */
+    content: "•";
+    /* Absolute pozisyon: sol tarafta */
+    position: absolute;
+    left: 0;
+    /* Sandy brown renk (accent) */
+    color: var(--accent-color);
+    /* Kalın: daha belirgin */
+    font-weight: bold;
+    /* Biraz daha büyük: 1.2rem = 19.2px */
+    font-size: 1.2rem;
+}
+
+.preparation-time-box .label {
+    /* Etiket: "Total:", "Preparation:" - kalın yaz */
+    font-weight: 600;     /* Semi-bold */
+    /* Kahverengi renk */
+    color:  #8b2b86;
+}
+
+/* ============================================
+   SECTIONS - BÖLÜMLER (İNGREDİENTS, İNSTRUCTIONS, vb.)
+   ============================================ */
+section {
+    /* Üstten 32px, altından 32px boşluk */
+    margin: var(--spacing-xl) 0;
+    /* Padding: 32px altında boşluk */
+    padding-bottom: var(--spacing-xl);
+    /* Bölümleri ayırması için açık çizgi */
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Son bölümün altında çizgi olmasın */
+section:last-of-type {
+    border-bottom: none;
+}
+
+section h2 {
+    /* Başlık biraz daha büyük: 1.35rem = 21.6px */
+    font-size: 1.35rem;
+    /* Altında 16px boşluk (maddelerin başında) */
+    margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   LISTS - LİSTELER (UL VE OL)
+   ============================================ */
+ul,
+ol {
+    /* Listeler sol taraftan 24px içeri girintili */
+    margin-left: var(--spacing-lg);
+}
+
+ul li,
+ol li {
+    /* Her madde arasında boşluk: 8px */
+    margin-bottom: var(--spacing-sm);
+    /* Satır yüksekliği: 1.7 (rahat okuma) */
+    line-height: 1.7;
+    /* Metin rengi (koyu gri) */
+    color: var(--text-color);
+}
+
+ul li::marker,
+ol li::marker {
+    /* Marker rengi: accent (sandy brown) */
+    color: var(--accent-color);
+    /* Marker kalın */
+    font-weight: 600;
+}
+
+/* ============================================
+   NUTRITION TABLE - BESLENME DEĞERLERİ TABLOSU
+   ============================================ */
+.nutrition-section p {
+    /* Tablo açıklaması: 15px */
+    margin-bottom: var(--spacing-md);
+    font-size: 0.95rem;
+}
+
+.nutrition-table {
+    /* Tablo genişliği: 100% (container'ı doldur) */
+    width: 100%;
+    /* Tablo kenarları çökmez, birleştirilir */
+    border-collapse: collapse;
+    /* Üstten boşluk: 16px */
+    margin-top: var(--spacing-md);
+    /* Yazı boyutu: 15px */
+    font-size: 0.95rem;
+}
+
+.nutrition-table th {
+    /* Başlık hücreleri: soldan hizalanır */
+    text-align: left;
+    /* Başlık hücrelerinin padding'i: 16px (dikey) ve 24px (yatay) */
+    padding: var(--spacing-md);
+    font-weight: 600;
+    /* Kahverengi renk */
+    color: var(--primary-color);
+    /* Açık arka plan başlık satırı içindir */
+    background-color: #faf9f7;
+}
+
+.nutrition-table td {
+    /* Her hücreden 16px boşluk */
+    padding: var(--spacing-md);
+    /* Satırları ayır: hafif çizgi */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nutrition-table tr:first-child th {
+    /* İlk satırın üstünde padding olmasın (sıkı başlık) */
+    padding-top: 0;
+}
+
+.nutrition-table tr:last-child td {
+    /* Son satırın altında çizgi olmasın (masaüstü görümü netleşir) */
+    border-bottom: none;
+}
+
+.nutrition-table td:last-child {
+    /* Son sütun (Miktar): sağa hizala */
+    text-align: right;
+    /* Kalın yazı: sayılar belirgin */
+    font-weight: 600;
+    /* Kahverengi renk */
+    color: var(--primary-color);
+}
+
+/* ============================================
+   ATTRIBUTION - FRONTEND MENTOR KREDİSİ
+   ============================================ */
+.attribution {
+    /* Çok küçük yazı: 11px */
+    font-size: 11px;
+    /* Merkezli */
+    text-align: center;
+    /* Üstten boşluk: 32px */
+    margin-top: var(--spacing-xl);
+    /* Açık gri renk */
+    color: #7a7a7a;
+}
+
+.attribution a {
+    /* Link rengi: mavi */
+    color: hsl(228, 45%, 44%);
+    /* Link alt çizgisini kaldır */
+    text-decoration: none;
+}
+
+.attribution a:hover {
+    /* Link üzerine gelindiğinde: alt çizgi ekle */
+    text-decoration: underline;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBIL VE TABLET UYUMU
+   ============================================ */
+/* Tablet ekranlar: 768px ve daha az */
+@media (max-width: 768px) {
+    /* İçerik paddıng'i biraz azalt */
+    .recipe-content {
+        padding: var(--spacing-lg);
+    }
+
+    /* Başlıkları biraz küçült */
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Cep telefonu: 480px ve daha az */
+@media (max-width: 480px) {
+    /* Sayfanın paddıng'i daha az: 16px */
+    body {
+        padding: var(--spacing-md);
+    }
+
+    /* İçerik paddıng'i */
+    .recipe-content {
+        padding: var(--spacing-lg);
+    }
+
+    /* Başlık çok küçük: 28px */
+    h1 {
+        font-size: 1.75rem;
+        margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+    }
+
+    /* Alt başlıklar: 17.6px */
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    /* Tablo yazı boyutu: 13.6px (ekrana sığsın) */
+    .nutrition-table {
+        font-size: 0.85rem;
+    }
+
+    /* Tablo hücreleri: daha az padding (yer kazandır) */
+    .nutrition-table th,
+    .nutrition-table td {
+        padding: var(--spacing-sm);
+    }
+}
